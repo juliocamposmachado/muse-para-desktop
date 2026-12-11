@@ -226,7 +226,7 @@ footer strong{color:var(--hero-ink)}
 <div class="demo-bar" role="note">
   <div class="wrap">
     <strong>Assinatura no ar</strong>
-    <span>O botão de assinar já abre o <b>checkout real do Mercado Pago</b> (plano “Muse para Desktop — Assinatura mensal”, R$ 19,90/mês). Já a área “Já sou assinante” e a liberação automática do download ainda são <b>demonstrativas</b>: a verificação real entra quando a API do Mercado Pago for conectada com o Access Token. Guarde o comprovante da assinatura.</span>
+    <span>O botão de assinar abre o <b>checkout oficial do Mercado Pago</b> (plano “Muse para Desktop — Assinatura mensal”, R$ 19,90/mês). Depois de assinar, volte aqui, informe o e-mail da assinatura em <b>“Já sou assinante”</b> e baixe o programa na hora.</span>
   </div>
 </div>
 
@@ -389,7 +389,7 @@ footer strong{color:var(--hero-ink)}
         </ul>
       </div>
       <a class="btn btn-mp" href="https://mpago.la/2mH55Rz" target="_blank" rel="noopener noreferrer">Assinar com Mercado Pago · R$ 19,90/mês</a>
-      <p class="hint">Você será levado ao checkout oficial do Mercado Pago (abre em nova aba). Assine com o e-mail que pretende usar na ferramenta e guarde o comprovante — a liberação automática do download entra assim que a verificação de assinantes for conectada.</p>
+      <p class="hint">Você será levado ao checkout oficial do Mercado Pago (abre em nova aba). Assine com o e-mail que pretende usar na ferramenta: é ele que libera o download na área “Já sou assinante”, logo aqui ao lado.</p>
       <div class="methods" aria-label="Pagamento processado pelo Mercado Pago">
         <span>Mercado Pago</span><span>Assinatura mensal</span><span>Cancele quando quiser</span>
       </div>
@@ -397,7 +397,7 @@ footer strong{color:var(--hero-ink)}
 
     <div class="card" id="assinante">
       <h2>Já sou assinante</h2>
-      <p class="desc"><b>Verificação ainda demonstrativa:</b> quando a API do Mercado Pago for conectada, esta área confere se o e-mail está cadastrado e com o pagamento em dia e libera o download — ou nega o login e convida a assinar. Por enquanto, veja abaixo como cada caso vai se comportar.</p>
+      <p class="desc">Informe o e-mail que você usou na assinatura. Conferimos na hora, direto no Mercado Pago, se ele está cadastrado e com o pagamento em dia — estando, o download é liberado aqui mesmo.</p>
       <form id="loginForm" novalidate>
         <div class="field">
           <label class="f" for="loginEmail">E-mail da assinatura</label>
@@ -407,11 +407,6 @@ footer strong{color:var(--hero-ink)}
         <button class="btn btn-primary" type="submit" style="width:100%">Verificar assinatura e liberar download</button>
       </form>
       <div class="result" id="loginResult" role="status"></div>
-      <div class="sim-row">
-        <p>Enquanto a API do Mercado Pago não é conectada, veja como cada caso vai se comportar:</p>
-        <button class="btn-sim" type="button" id="simActive">Simular assinante ativo</button>
-        <button class="btn-sim" type="button" id="simDenied">Simular e-mail sem assinatura</button>
-      </div>
     </div>
 
   </div>
@@ -440,7 +435,7 @@ footer strong{color:var(--hero-ink)}
     </details>
     <details>
       <summary>Esqueci qual e-mail usei. E agora?</summary>
-      <p>Quando a verificação entrar no ar, o acesso será conferido pelo e-mail da assinatura: se o e-mail informado não estiver cadastrado e pago, o login será negado e você será convidado a assinar — ou tente o e-mail que você usa no Mercado Pago. Enquanto isso, guarde o comprovante da assinatura.</p>
+      <p>O acesso é conferido pelo e-mail da assinatura: se o e-mail informado não estiver cadastrado e pago, o download não é liberado. Tente o e-mail que você usa no Mercado Pago — é ele que fica registrado na assinatura.</p>
     </details>
     <details>
       <summary>O Muse pode apagar meus arquivos?</summary>
@@ -535,25 +530,65 @@ footer strong{color:var(--hero-ink)}
     });
   }
 
-  /* ---- subscriber check (demonstrative) ---- */
+  /* ---- subscriber check (Mercado Pago) ---- */
   var loginForm=$("loginForm"),loginEmail=$("loginEmail"),loginErr=$("loginErr"),loginResult=$("loginResult");
-  function showGranted(email,demo){
+  var loginBtn=loginForm.querySelector("button[type=submit]");
+  var emailVerificado="";
+  function baixar(arquivo,nomeArquivo,btn){
+    btn.disabled=true;
+    fetch("/api/download",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email:emailVerificado,arquivo:arquivo})})
+    .then(function(r){
+      if(!r.ok)throw new Error("download-negado");
+      return r.blob();
+    })
+    .then(function(blob){
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement("a");
+      a.href=url;a.download=nomeArquivo;
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},4000);
+    })
+    .catch(function(){
+      alert("Não foi possível baixar agora. Verifique sua assinatura e tente de novo.");
+    })
+    .finally(function(){btn.disabled=false;});
+  }
+  function showGranted(email){
+    emailVerificado=email;
     loginResult.className="result granted show";
     loginResult.innerHTML=
       "<h3>Assinatura ativa ✓</h3>"+
       "<p>O e-mail <b>"+esc(email)+"</b> está cadastrado e com o pagamento em dia. Download liberado:</p>"+
-      "<button class=\"btn btn-download\" type=\"button\" disabled>Baixar Muse para Desktop (.deb)"+(demo?" — demonstrativo":"")+"</button>"+
-      "<p class=\"hint\">"+(demo
-        ?"Na versão conectada, este botão entrega o pacote muse-desktop_1.0.0_all.deb de verdade."
-        :"")+"</p>";
+      "<button class=\"btn btn-download\" type=\"button\" data-arquivo=\"deb\" data-nome=\"muse-desktop_1.0.0_all.deb\">Baixar Muse para Desktop (.deb)</button>"+
+      "<button class=\"btn btn-download\" type=\"button\" data-arquivo=\"manual\" data-nome=\"LEIA-ME-INSTALACAO.md\" style=\"margin-top:12px\">Baixar o manual de instalação</button>"+
+      "<button class=\"btn btn-download\" type=\"button\" data-arquivo=\"fonte\" data-nome=\"muse-desktop-fonte-1.0.0.zip\" style=\"margin-top:12px\">Baixar o código-fonte (.zip)</button>"+
+      "<p class=\"hint\">Instale o .deb com dois cliques no Zorin/Ubuntu e siga o manual. Guarde este e-mail: é ele que libera as atualizações.</p>";
+    var botoes=loginResult.querySelectorAll("[data-arquivo]");
+    for(var i=0;i<botoes.length;i++){
+      botoes[i].addEventListener("click",function(){
+        baixar(this.getAttribute("data-arquivo"),this.getAttribute("data-nome"),this);
+      });
+    }
     loginResult.scrollIntoView({behavior:"smooth",block:"nearest"});
   }
   function showDenied(email){
     loginResult.className="result denied show";
     loginResult.innerHTML=
-      "<h3>Login negado</h3>"+
-      "<p>Não encontramos uma assinatura ativa para <b>"+esc(email)+"</b>. Para usar a ferramenta, assine com este e-mail pelo Mercado Pago — leva um minuto. (Simulação: a verificação real entra com a API conectada.)</p>"+
-      "<a class=\"btn btn-primary\" href=\"https://mpago.la/2mH55Rz\" target=\"_blank\" rel=\"noopener noreferrer\">Assinar por R$ 19,90/mês no Mercado Pago</a>";
+      "<h3>Assinatura não encontrada</h3>"+
+      "<p>Não encontramos uma assinatura ativa para <b>"+esc(email)+"</b>. Confira se é o mesmo e-mail da sua conta do Mercado Pago — ou assine agora com este e-mail, leva um minuto:</p>"+
+      "<a class=\"btn btn-primary\" href=\"https://mpago.la/2mH55Rz\" target=\"_blank\" rel=\"noopener noreferrer\">Assinar por R$ 19,90/mês no Mercado Pago</a>"+
+      "<p class=\"hint\">Acabou de assinar? Aguarde alguns instantes e verifique de novo.</p>";
+    loginResult.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  function showErro(tipo){
+    loginResult.className="result demo show";
+    var texto = tipo==="config"
+      ? "A verificação automática está sendo ativada neste momento. Se você já assinou, guarde o comprovante e fale com a gente pelo e-mail juliocamposmachado@gmail.com que liberamos seu download."
+      : tipo==="limite"
+      ? "Muitas tentativas seguidas. Aguarde um minutinho e tente de novo."
+      : "Não conseguimos verificar agora. Tente de novo em alguns instantes — se você já assinou, sua assinatura continua valendo.";
+    loginResult.innerHTML="<h3>Verificação indisponível</h3><p>"+texto+"</p>";
     loginResult.scrollIntoView({behavior:"smooth",block:"nearest"});
   }
   loginForm.addEventListener("submit",function(e){
@@ -561,22 +596,21 @@ footer strong{color:var(--hero-ink)}
     var email=loginEmail.value.trim();
     if(!validEmail(email)){loginErr.classList.add("show");loginEmail.focus();return;}
     loginErr.classList.remove("show");
-    loginResult.className="result demo show";
-    loginResult.innerHTML=
-      "<h3>Verificação demonstrativa</h3>"+
-      "<p>Com a API do Mercado Pago conectada, este botão confere na hora se <b>"+esc(email)+"</b> está cadastrado e pago: estando, libera o download; não estando, nega o login e convida a assinar.</p>"+
-      "<p style=\"margin-top:8px\">Use os botões de simulação abaixo para ver os dois resultados.</p>";
-    loginResult.scrollIntoView({behavior:"smooth",block:"nearest"});
-  });
-  $("simActive").addEventListener("click",function(){
-    var email=validEmail(loginEmail.value)?loginEmail.value.trim():"assinante@exemplo.com";
-    loginEmail.value=email;loginErr.classList.remove("show");
-    showGranted(email,true);
-  });
-  $("simDenied").addEventListener("click",function(){
-    var email=validEmail(loginEmail.value)?loginEmail.value.trim():"visitante@exemplo.com";
-    loginEmail.value=email;loginErr.classList.remove("show");
-    showDenied(email);
+    loginBtn.disabled=true;
+    loginBtn.textContent="Verificando no Mercado Pago…";
+    fetch("/api/verificar-assinante",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email:email})})
+    .then(function(r){return r.json().then(function(d){return {status:r.status,dados:d};});})
+    .then(function(res){
+      if(res.status===200&&res.dados.assinante)showGranted(email);
+      else if(res.status===200)showDenied(email);
+      else showErro(res.dados&&res.dados.erro);
+    })
+    .catch(function(){showErro("api");})
+    .finally(function(){
+      loginBtn.disabled=false;
+      loginBtn.textContent="Verificar assinatura e liberar download";
+    });
   });
 })();
 </script>
