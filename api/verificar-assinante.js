@@ -28,5 +28,5 @@ module.exports = async function handler(req, res) {
     const status = resultado.erro === "email" ? 400 : 503;
     return res.status(status).json({ erro: resultado.erro });
   }
-  return res.status(200).json({ assinante: resultado.assinante });
+  return res.status(200).json({ assinante: resultado.assinante, admin: !!resultado.admin });
 };

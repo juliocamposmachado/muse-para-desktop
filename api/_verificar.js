@@ -6,6 +6,9 @@
 const PLANO_ID = "27711e1c2cc14e03add6cf902140b195"; // Muse para Desktop — Assinatura mensal
 const API_BASE = "https://api.mercadopago.com";
 const TIMEOUT_MS = 8000;
+// Administrador (dono do produto): libera download/instalação sem assinatura,
+// para testar. Só este e-mail exato; comparação após trim + minúsculas.
+const EMAIL_ADMIN = "juliocamposmachado@gmail.com";
 
 function emailValido(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || "").trim());
@@ -17,6 +20,7 @@ function emailValido(email) {
 async function verificarAssinante(emailBruto) {
   const email = String(emailBruto || "").trim().toLowerCase();
   if (!emailValido(email)) return { ok: false, erro: "email" };
+  if (email === EMAIL_ADMIN) return { ok: true, assinante: true, admin: true };
 
   const token = process.env.MERCADO_PAGO_ACCESS_TOKEN;
   if (!token) return { ok: false, erro: "config" };
