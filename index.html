@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Muse para Desktop — seu assistente dentro do seu computador | R$ 19,90/mês</title>
+<meta name="description" content="Muse para Desktop: ligue o app e o Muse vê sua tela, organiza suas pastas e ajuda com mouse e teclado — só com a sua permissão, pela sua rede privada Tailscale. Assinatura de lançamento: R$ 19,90/mês via Mercado Pago.">
+<meta name="keywords" content="Muse para Desktop, assistente de IA no computador, organizar pastas com IA, acesso remoto seguro, Tailscale, Linux, Zorin, Ubuntu, Mercado Pago, assinatura">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="product">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Muse para Desktop — R$ 19,90/mês">
+<meta property="og:description" content="Você liga, o Muse ajuda no seu desktop: vê a tela, organiza pastas, usa mouse e teclado com permissão. Desligou, acabou o acesso.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Muse para Desktop — R$ 19,90/mês">
+<meta name="twitter:description" content="Assistente de IA no seu desktop, com permissões liga/desliga e rede privada. Assine via Mercado Pago.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Muse para Desktop","description":"Aplicativo que permite ao Muse ver a tela, organizar pastas e ajudar com mouse e teclado no seu computador Linux, com permissões liga/desliga e conexão pela rede privada Tailscale.","brand":{"@type":"Brand","name":"Muse"},"offers":{"@type":"Offer","price":"19.90","priceCurrency":"BRL","availability":"https://schema.org/InStock","description":"Assinatura mensal de lançamento, pagamento via Mercado Pago."}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f4; --surface:#ffffff; --surface2:#e3ebee; --ink:#101a21; --muted:#52636e;
+  --line:#d3dee3; --accent:#0b8a66; --accent-ink:#ffffff; --mp:#009ee3; --coral:#e8502f;
+  --hero:#0c161d; --hero-ink:#eef6f8; --hero-muted:#9db4be; --ok:#17b98a; --warn-bg:#fff4e0; --warn-ink:#7a5200; --warn-line:#ecc987;
+  --bad-bg:#fdecea; --bad-ink:#8c2b1d; --bad-line:#f2b8ae; --good-bg:#e4f6ee; --good-ink:#0a5c42; --good-line:#a5dcc4;
+  --shadow:0 18px 44px rgba(16,26,33,.14); --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0a1116;--surface:#121e26;--surface2:#18262f;--ink:#e8f1f4;--muted:#9db0ba;--line:#243640;
+  --warn-bg:#2c2210;--warn-ink:#f0cd8a;--warn-line:#5c4718;--bad-bg:#331813;--bad-ink:#f2b3a6;--bad-line:#5e2b21;
+  --good-bg:#0e2a20;--good-ink:#8fe0c0;--good-line:#1d4c39;--shadow:0 18px 44px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.75;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 76px)}
+@media(min-width:760px){body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.18;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+button,input{font:inherit}
+button{min-height:44px;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* demo notice */
+.demo-bar{background:var(--warn-bg);color:var(--warn-ink);border-bottom:1px solid var(--warn-line);font-size:.88rem}
+.demo-bar .wrap{padding-top:16px;padding-bottom:16px;display:flex;gap:12px;line-height:1.7;align-items:flex-start}
+.demo-bar strong{white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero);color:var(--hero-ink);border-radius:0 0 28px 28px;overflow:hidden}
+.hero .wrap{display:grid;gap:48px;padding-top:60px;padding-bottom:64px}
+@media(min-width:920px){.hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;padding-top:84px;padding-bottom:88px}}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #2b4552;border-radius:999px;padding:6px 14px;font-size:.85rem;color:var(--hero-muted)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.hero h1{font-size:clamp(2.1rem,5.4vw,3.5rem);font-weight:800;margin:24px 0 20px;line-height:1.14}
+.hero h1 .hl{color:#3ddba8}
+.hero .sub{color:var(--hero-muted);font-size:1.08rem;max-width:34rem;line-height:1.8}
+.price-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin:34px 0 10px}
+.price-line .from{color:var(--hero-muted);font-size:.95rem}
+.price-line .price{font-family:"Bricolage Grotesque",sans-serif;font-size:2.6rem;font-weight:800}
+.price-line .per{color:var(--hero-muted)}
+.launch{background:var(--coral);color:#fff;font-weight:700;font-size:.8rem;border-radius:999px;padding:4px 12px;align-self:center}
+.pay-note{color:var(--hero-muted);font-size:.92rem;line-height:1.7}
+.pay-note b{color:var(--mp)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 24px;
+  font-weight:700;text-decoration:none;border:1px solid transparent;min-height:48px;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:#0a7a5a}
+.btn-ghost{border-color:#33505e;color:var(--hero-ink);background:transparent}
+.btn-ghost:hover{background:#14242e}
+.btn-mp{background:var(--mp);color:#fff;width:100%}
+.btn-mp:hover{background:#0088c4}
+.hero-points{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:16px;color:var(--hero-muted);font-size:.95rem;line-height:1.7}
+.hero-points li{display:flex;gap:10px}
+.hero-points svg{flex:none;margin-top:5px}
+
+/* app mockup */
+.app{background:#101e27;border:1px solid #27404d;border-radius:16px;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden}
+.app-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #1f333f;background:#0d1921}
+.app-bar .traffic{width:11px;height:11px;border-radius:50%}
+.app-bar .title{margin-left:8px;font-size:.88rem;color:var(--hero-muted);font-weight:600}
+.app-body{padding:26px}
+.app-status{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.status-pill{display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:.85rem;
+  border:1px solid #2b4552;border-radius:999px;padding:6px 14px;color:var(--hero-muted)}
+.status-pill .dot{width:9px;height:9px;border-radius:50%;background:#5b7480;transition:background .2s}
+.app.on .status-pill{color:#8fe0c0;border-color:#1d4c39}
+.app.on .status-pill .dot{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.power{border:none;border-radius:12px;padding:12px 30px;font-weight:800;letter-spacing:.06em;background:#22363f;color:#cfe0e7}
+.app.on .power{background:var(--coral);color:#fff}
+.perms{margin:26px 0 0;display:grid;gap:14px}
+.perm{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#13242e;border:1px solid #1f333f;border-radius:12px;padding:16px 18px;line-height:1.55}
+.perm .t{font-weight:600;font-size:.95rem}
+.perm .d{font-size:.83rem;color:var(--hero-muted);margin-top:4px;line-height:1.6}
+.switch{position:relative;flex:none;width:52px;height:30px;border-radius:999px;border:1px solid #33505e;background:#0d1921;padding:0;min-height:30px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#5b7480;transition:left .18s,background .18s}
+.switch[aria-checked="true"]{background:#0e3a2b;border-color:#1d4c39}
+.switch[aria-checked="true"]::after{left:25px;background:var(--ok)}
+.app-addr{margin-top:22px;line-height:1.65;font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--hero-muted)}
+.app-addr b{color:#8fe0c0;font-weight:600}
+.log{margin-top:18px;background:#0a141b;border:1px solid #1f333f;border-radius:12px;padding:18px;
+  font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:#8aa5b1;min-height:122px;line-height:1.85}
+.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log .ok{color:#3ddba8}
+.mock-note{text-align:center;color:var(--hero-muted);font-size:.85rem;margin-top:18px;line-height:1.7}
+
+/* sections */
+section{padding:80px 0 16px}
+.sec-head{max-width:42rem;margin-bottom:40px}
+.sec-head h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800;margin-bottom:16px}
+.sec-head p{color:var(--muted);line-height:1.8}
+.feat-grid{display:grid;gap:24px}
+@media(min-width:760px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.feat-grid{grid-template-columns:repeat(3,1fr)}}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+.feat .ic{width:44px;height:44px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;color:var(--accent);margin-bottom:20px}
+.feat h3{font-size:1.12rem;margin-bottom:12px}
+.feat p{color:var(--muted);font-size:.95rem;line-height:1.8}
+
+.steps{display:grid;gap:24px;counter-reset:step}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+.step .n{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent);font-size:.9rem}
+.step h3{font-size:1.12rem;margin:14px 0 12px}
+.step p{color:var(--muted);font-size:.95rem;line-height:1.8}
+.step code{font-family:"IBM Plex Mono",monospace;font-size:.82rem;background:var(--surface2);border-radius:6px;padding:2px 7px;word-break:break-all}
+
+.safety{background:var(--hero);color:var(--hero-ink);border-radius:24px;padding:44px 32px;display:grid;gap:36px}
+@media(min-width:860px){.safety{grid-template-columns:.9fr 1.1fr;padding:56px;gap:48px}}
+.safety h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;margin-bottom:18px}
+.safety .lead{color:var(--hero-muted);line-height:1.85}
+.safety ul{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.safety li{display:flex;gap:14px;color:#c9dae1;font-size:.97rem;line-height:1.8}
+.safety li b{color:#fff}
+.safety svg{flex:none;margin-top:6px;color:#3ddba8}
+
+/* buy / login */
+.buy-grid{display:grid;gap:28px;align-items:start}
+@media(min-width:920px){.buy-grid{grid-template-columns:1.05fr .95fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:36px 32px;box-shadow:var(--shadow)}
+.card h2{font-size:1.55rem;font-weight:800;margin-bottom:14px}
+.card .desc{color:var(--muted);font-size:.97rem;margin-bottom:28px;line-height:1.85}
+.plan{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--surface2);border-radius:14px;padding:24px;margin-bottom:26px}
+.plan .price{font-family:"Bricolage Grotesque",sans-serif;font-size:2.2rem;font-weight:800}
+.plan .per{color:var(--muted)}
+.plan ul{width:100%;list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;font-size:.93rem;color:var(--muted);line-height:1.7}
+.plan li{display:flex;gap:9px}
+.plan li svg{flex:none;margin-top:5px;color:var(--accent)}
+label.f{display:block;font-weight:600;font-size:.92rem;margin-bottom:12px}
+input[type=email]{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:50px}
+input[type=email]:focus{outline:2px solid var(--mp);outline-offset:1px;border-color:transparent}
+.field{margin-bottom:22px}
+.hint{font-size:.85rem;color:var(--muted);margin-top:14px;line-height:1.75}
+.err{color:var(--bad-ink);font-size:.88rem;margin-top:12px;line-height:1.65;display:none}
+.err.show{display:block}
+.methods{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px}
+.methods span{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.result{display:none;border-radius:14px;padding:24px;margin-top:24px;font-size:.95rem;line-height:1.8}
+.result.show{display:block}
+.result h3{font-size:1.05rem;margin-bottom:12px}
+.result.demo{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink)}
+.result.denied{background:var(--bad-bg);border:1px solid var(--bad-line);color:var(--bad-ink)}
+.result.granted{background:var(--good-bg);border:1px solid var(--good-line);color:var(--good-ink)}
+.result ol{margin:14px 0 0;padding-left:20px;display:grid;gap:10px}
+.result .btn{margin-top:20px}
+.btn-download{background:var(--accent);color:#fff;width:100%}
+.btn-download[disabled]{background:var(--surface2);color:var(--muted);cursor:not-allowed}
+.sim-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;padding-top:24px;border-top:1px dashed var(--line)}
+.sim-row p{width:100%;font-size:.85rem;color:var(--muted);line-height:1.75;margin-bottom:4px}
+.btn-sim{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 16px;font-weight:600;font-size:.9rem}
+.btn-sim:hover{background:var(--surface2)}
+
+/* faq */
+.faq{display:grid;gap:16px;max-width:52rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 26px}
+summary{cursor:pointer;font-weight:700;padding:20px 0;min-height:44px;display:flex;align-items:center;line-height:1.55}
+details p{color:var(--muted);padding:0 0 26px;font-size:.96rem;line-height:1.85}
+
+/* footer */
+footer{background:var(--hero);color:var(--hero-muted);margin-top:88px;padding:64px 0 52px;
+  border-radius:28px 28px 0 0;font-size:.96rem;line-height:1.85}
+.foot-grid{display:grid;gap:44px}
+@media(min-width:860px){.foot-grid{grid-template-columns:1.25fr 1fr 1fr;gap:56px}}
+.foot-name{font-family:"Bricolage Grotesque",sans-serif;font-size:1.45rem;font-weight:800;
+  color:var(--hero-ink);line-height:1.25;margin-bottom:16px}
+footer h3{font-size:1rem;font-weight:700;color:var(--hero-ink);margin-bottom:18px}
+footer p+p{margin-top:14px}
+footer strong{color:var(--hero-ink)}
+.foot-roles{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.foot-roles li{display:flex;gap:12px}
+.foot-roles li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;
+  background:var(--ok);margin-top:11px}
+.foot-links{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.foot-links a{color:var(--hero-ink);font-weight:600;text-decoration:underline;
+  text-decoration-color:#33505e;text-underline-offset:5px;overflow-wrap:anywhere}
+.foot-links a:hover{color:#3ddba8;text-decoration-color:#3ddba8}
+.foot-links .lbl{display:block;font-weight:400;color:var(--hero-muted);font-size:.88rem;margin-top:2px}
+.foot-bottom{display:flex;flex-wrap:wrap;gap:14px 36px;justify-content:space-between;
+  border-top:1px solid #22363f;margin-top:52px;padding-top:30px;font-size:.88rem;line-height:1.75}
+@media(max-width:759px){
+  body{padding-bottom:0}
+  footer{padding-bottom:calc(52px + 76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--hero);color:var(--hero-ink);
+  padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;align-items:center;gap:14px;justify-content:space-between}
+.sticky-cta .p{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem;line-height:1.1}
+.sticky-cta .p small{display:block;font-family:"Public Sans",sans-serif;font-weight:500;font-size:.78rem;color:var(--hero-muted)}
+.sticky-cta .btn{padding:12px 22px}
+@media(min-width:760px){.sticky-cta{display:none}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar" role="note">
+  <div class="wrap">
+    <strong>Assinatura no ar</strong>
+    <span>O botão de assinar já abre o <b>checkout real do Mercado Pago</b> (plano “Muse para Desktop — Assinatura mensal”, R$ 19,90/mês). Já a área “Já sou assinante” e a liberação automática do download ainda são <b>demonstrativas</b>: a verificação real entra quando a API do Mercado Pago for conectada com o Access Token. Guarde o comprovante da assinatura.</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge"><span class="dot"></span> Para Linux (Zorin / Ubuntu) · versão 1.0</span>
+      <h1>Você liga. O Muse ajuda <span class="hl">dentro do seu desktop</span>.</h1>
+      <p class="sub">O Muse para Desktop é o seu “AnyDesk do Muse”: um aplicativo simples, com botão de ligar e desligar, que permite ao Muse ver sua tela, organizar suas pastas e ajudar com mouse e teclado — somente com as permissões que você deixar marcadas.</p>
+      <div class="price-line">
+        <span class="price">R$ 19,90</span><span class="per">/mês</span>
+        <span class="launch">preço de lançamento</span>
+      </div>
+      <p class="pay-note">Assinatura mensal via <b>Mercado Pago</b>. Cancele quando quiser.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#assinar">Assinar e baixar</a>
+        <a class="btn btn-ghost" href="#assinante">Já sou assinante</a>
+      </div>
+      <ul class="hero-points">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3ddba8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Desligou o app, acabou o acesso — na hora.</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3ddba8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Nada fica exposto na internet aberta: conexão pela sua rede privada Tailscale.</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3ddba8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tudo o que o Muse faz aparece no registro da janela.</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="app" id="appMock" aria-label="Demonstração interativa da janela do Muse para Desktop">
+        <div class="app-bar">
+          <span class="traffic" style="background:#e8502f"></span>
+          <span class="traffic" style="background:#e8b13c"></span>
+          <span class="traffic" style="background:#17b98a"></span>
+          <span class="title">Muse para Desktop</span>
+        </div>
+        <div class="app-body">
+          <div class="app-status">
+            <span class="status-pill"><span class="dot"></span><span id="statusText">desligado</span></span>
+            <button class="power" id="powerBtn" type="button" aria-pressed="false">LIGAR</button>
+          </div>
+          <div class="perms">
+            <div class="perm">
+              <div><div class="t">Ver a tela</div><div class="d">O Muse enxerga o que está aberto</div></div>
+              <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Permissão: ver a tela" data-perm="ver a tela"></button>
+            </div>
+            <div class="perm">
+              <div><div class="t">Organizar arquivos</div><div class="d">Mover e arrumar pastas, sem apagar de vez</div></div>
+              <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Permissão: organizar arquivos" data-perm="organizar arquivos"></button>
+            </div>
+            <div class="perm">
+              <div><div class="t">Mouse e teclado</div><div class="d">Clicar e digitar para ajudar nas tarefas</div></div>
+              <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Permissão: mouse e teclado" data-perm="mouse e teclado"></button>
+            </div>
+          </div>
+          <p class="app-addr" id="addrLine">endereço na rede privada: <b>—</b></p>
+          <div class="log" id="logBox" aria-live="polite">
+            <div>aguardando você ligar…</div>
+          </div>
+        </div>
+      </div>
+      <p class="mock-note">Experimente: aperte <b>LIGAR</b> e mexa nas permissões — é assim que o app funciona.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="wrap" aria-labelledby="feat-h">
+  <div class="sec-head">
+    <h2 id="feat-h">O que o Muse faz no seu computador</h2>
+    <p>Ajuda prática, do tipo “organiza essa bagunça pra mim” — sem você precisar explicar onde cada arquivo está.</p>
+  </div>
+  <div class="feat-grid">
+    <article class="feat">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <h3>Vê a sua tela</h3>
+      <p>Com a permissão ligada, o Muse enxerga o que está aberto e entende o contexto — a janela, o erro, o formulário — sem você precisar descrever tudo.</p>
+    </article>
+    <article class="feat">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+      <h3>Organiza suas pastas</h3>
+      <p>Downloads, Documentos, área de trabalho: o Muse lista, mostra o plano e só move depois do seu OK. Nunca sobrescreve um arquivo existente.</p>
+    </article>
+    <article class="feat">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg></div>
+      <h3>Mouse e teclado</h3>
+      <p>Quando você permite, o Muse clica e digita por você para destravar tarefas — preencher um formulário, seguir um passo a passo, conferir uma configuração.</p>
+    </article>
+    <article class="feat">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <h3>Permissões liga/desliga</h3>
+      <p>Cada poder tem seu interruptor: ver tela, organizar arquivos, mouse e teclado. Você deixa ligado só o que quiser, e desliga tudo com um clique.</p>
+    </article>
+    <article class="feat">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+      <h3>Rede privada Tailscale</h3>
+      <p>O app só escuta no endereço da sua rede privada — nunca na internet aberta. Sem porta exposta, sem estranho tentando entrar.</p>
+    </article>
+    <article class="feat">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
+      <h3>Registro de tudo</h3>
+      <p>Cada ação fica anotada na janela do app e em arquivo de log. Você sempre sabe o que foi feito, e quando.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="how-h">
+  <div class="sec-head">
+    <h2 id="how-h">Como funciona</h2>
+    <p>Três passos, uma vez só. Depois é só ligar quando quiser ajuda.</p>
+  </div>
+  <div class="steps">
+    <article class="step">
+      <span class="n">PASSO 1</span>
+      <h3>Rede privada no notebook</h3>
+      <p>Instale o Tailscale (gratuito) e entre com sua conta. É essa rede privada que liga seu computador ao Muse.</p>
+    </article>
+    <article class="step">
+      <span class="n">PASSO 2</span>
+      <h3>Instale o app</h3>
+      <p>Assine, baixe o pacote <code>muse-desktop_1.0.0_all.deb</code> e instale com dois cliques no Zorin/Ubuntu. As dependências entram sozinhas.</p>
+    </article>
+    <article class="step">
+      <span class="n">PASSO 3</span>
+      <h3>Ligue e avise</h3>
+      <p>Abra o Muse para Desktop, marque as permissões, clique em <b>LIGAR</b> e diga ao Muse no chat: “liguei”. Terminou? <b>DESLIGAR</b>.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="safety-h">
+  <div class="safety">
+    <div>
+      <h2 id="safety-h">Segurança sem letra miúda</h2>
+      <p class="lead">O Muse para Desktop foi desenhado para você continuar no comando. Ele não é uma porta aberta no seu computador: é uma janela que você abre e fecha.</p>
+    </div>
+    <ul>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Só na sua rede privada.</b> O app escuta apenas no IP do Tailscale, nunca na internet aberta.</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Só dentro da sua pasta pessoal.</b> Fora dela, o app recusa qualquer ação.</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Nunca apaga de vez.</b> No máximo, manda para a lixeira — dá para recuperar.</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Sem terminal arbitrário.</b> Nada de comandos livres rodando na sua máquina.</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Registro completo.</b> Tudo aparece na janela e fica salvo em log.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="buy-h">
+  <div class="sec-head">
+    <h2 id="buy-h">Assine ou entre</h2>
+    <p>Assine pelo checkout do Mercado Pago usando o e-mail que você quer vincular à ferramenta — é por ele que a assinatura será conferida para liberar o download.</p>
+  </div>
+  <div class="buy-grid">
+
+    <div class="card" id="assinar">
+      <h2>Assinar o Muse para Desktop</h2>
+      <p class="desc">Plano <b>Muse para Desktop — Assinatura mensal</b>. Clique no botão para pagar no ambiente seguro do Mercado Pago.</p>
+      <div class="plan">
+        <span class="price">R$ 19,90</span><span class="per">/mês · preço de lançamento</span>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Download do Muse para Desktop (Linux .deb)</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Atualizações da ferramenta enquanto assinar</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cancele quando quiser, sem multa</li>
+        </ul>
+      </div>
+      <a class="btn btn-mp" href="https://mpago.la/2mH55Rz" target="_blank" rel="noopener noreferrer">Assinar com Mercado Pago · R$ 19,90/mês</a>
+      <p class="hint">Você será levado ao checkout oficial do Mercado Pago (abre em nova aba). Assine com o e-mail que pretende usar na ferramenta e guarde o comprovante — a liberação automática do download entra assim que a verificação de assinantes for conectada.</p>
+      <div class="methods" aria-label="Pagamento processado pelo Mercado Pago">
+        <span>Mercado Pago</span><span>Assinatura mensal</span><span>Cancele quando quiser</span>
+      </div>
+    </div>
+
+    <div class="card" id="assinante">
+      <h2>Já sou assinante</h2>
+      <p class="desc"><b>Verificação ainda demonstrativa:</b> quando a API do Mercado Pago for conectada, esta área confere se o e-mail está cadastrado e com o pagamento em dia e libera o download — ou nega o login e convida a assinar. Por enquanto, veja abaixo como cada caso vai se comportar.</p>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label class="f" for="loginEmail">E-mail da assinatura</label>
+          <input type="email" id="loginEmail" name="email" placeholder="voce@exemplo.com" autocomplete="email" inputmode="email">
+          <p class="err" id="loginErr">Digite um e-mail válido para verificar.</p>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%">Verificar assinatura e liberar download</button>
+      </form>
+      <div class="result" id="loginResult" role="status"></div>
+      <div class="sim-row">
+        <p>Enquanto a API do Mercado Pago não é conectada, veja como cada caso vai se comportar:</p>
+        <button class="btn-sim" type="button" id="simActive">Simular assinante ativo</button>
+        <button class="btn-sim" type="button" id="simDenied">Simular e-mail sem assinatura</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="faq-h">
+  <div class="sec-head">
+    <h2 id="faq-h">Perguntas frequentes</h2>
+  </div>
+  <div class="faq">
+    <details>
+      <summary>Em quais computadores funciona?</summary>
+      <p>Na versão atual, em Linux da família Ubuntu — incluindo o Zorin OS. A instalação é um pacote <span class="mono">.deb</span> comum, com dois cliques.</p>
+    </details>
+    <details>
+      <summary>Preciso deixar o app ligado o tempo todo?</summary>
+      <p>Não. Ligue só quando quiser ajuda e desligue ao terminar. Com o app desligado, o Muse não vê sua tela nem toca em arquivo nenhum.</p>
+    </details>
+    <details>
+      <summary>O que é o Tailscale e por que ele é necessário?</summary>
+      <p>É uma rede privada gratuita que liga seu computador ao Muse de forma criptografada, sem expor nada na internet aberta. Você instala uma vez, entra com sua conta, e pronto.</p>
+    </details>
+    <details>
+      <summary>Como pago e como cancelo?</summary>
+      <p>A assinatura de R$ 19,90/mês é paga pelo checkout do Mercado Pago, no plano “Muse para Desktop — Assinatura mensal”. Você pode cancelar quando quiser pela sua conta do Mercado Pago; o acesso vale até o fim do período já pago.</p>
+    </details>
+    <details>
+      <summary>Esqueci qual e-mail usei. E agora?</summary>
+      <p>Quando a verificação entrar no ar, o acesso será conferido pelo e-mail da assinatura: se o e-mail informado não estiver cadastrado e pago, o login será negado e você será convidado a assinar — ou tente o e-mail que você usa no Mercado Pago. Enquanto isso, guarde o comprovante da assinatura.</p>
+    </details>
+    <details>
+      <summary>O Muse pode apagar meus arquivos?</summary>
+      <p>Não de vez. O app só trabalha dentro da sua pasta pessoal, nunca sobrescreve arquivos existentes e, no máximo, manda algo para a lixeira. Tudo fica registrado no log da janela.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-name">Julio Cesar Campos Machado</p>
+      <ul class="foot-roles">
+        <li><span>Autor de <em>Juliette Psicose</em></span></li>
+        <li>Autor do PL 13.999/2024 — Cidadania Integra</li>
+        <li>CEO da Rádio Tatuapé FM</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Empresa</h3>
+      <p><strong>Like Look Solutions</strong> — desde 1994.</p>
+      <p>Vendedor no Mercado Pago: <strong>Like Look Solutions</strong>.</p>
+      <p>Muse para Desktop · versão 1.0 para Linux (Zorin / Ubuntu).</p>
+      <p>Assinatura de lançamento: R$ 19,90/mês via Mercado Pago.</p>
+    </div>
+    <div>
+      <h3>Contato e links</h3>
+      <ul class="foot-links">
+        <li><a href="mailto:juliocamposmachado@gmail.com">juliocamposmachado@gmail.com</a><span class="lbl">E-mail de contato</span></li>
+        <li><a href="https://likelook.wixsite.com/solutions" target="_blank" rel="noopener noreferrer">likelook.wixsite.com/solutions</a><span class="lbl">Site da Like Look Solutions</span></li>
+        <li><a href="https://www.linkedin.com/in/juliocamposmachado" target="_blank" rel="noopener noreferrer">linkedin.com/in/juliocamposmachado</a><span class="lbl">LinkedIn</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Julio Cesar Campos Machado · Like Look Solutions. Todos os direitos reservados.</span>
+    <span>Muse para Desktop — R$ 19,90/mês via Mercado Pago</span>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <div class="p">R$ 19,90<small>/mês · preço de lançamento</small></div>
+  <a class="btn btn-primary" href="#assinar">Assinar agora</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){return document.getElementById(id);}
+  function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v||"").trim());}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function now(){var d=new Date();return d.toTimeString().slice(0,8);}
+
+  /* ---- app mockup ---- */
+  var app=$("appMock"),power=$("powerBtn"),status=$("statusText"),addr=$("addrLine"),log=$("logBox"),on=false;
+  function addLog(text,ok){
+    var div=document.createElement("div");
+    div.textContent="["+now()+"] "+text;
+    if(ok)div.className="ok";
+    log.appendChild(div);
+    while(log.children.length>5)log.removeChild(log.firstChild);
+  }
+  function permsOn(){
+    var list=[];
+    var sw=app.querySelectorAll(".switch");
+    for(var i=0;i<sw.length;i++)if(sw[i].getAttribute("aria-checked")==="true")list.push(sw[i].getAttribute("data-perm"));
+    return list;
+  }
+  power.addEventListener("click",function(){
+    on=!on;
+    app.classList.toggle("on",on);
+    power.textContent=on?"DESLIGAR":"LIGAR";
+    power.setAttribute("aria-pressed",on?"true":"false");
+    status.textContent=on?"ligado · rede privada":"desligado";
+    addr.innerHTML=on?'endereço na rede privada: <b>100.x.x.x:8766</b>':'endereço na rede privada: <b>—</b>';
+    if(on){
+      addLog("app ligado · escutando só no Tailscale",true);
+      var p=permsOn();
+      addLog(p.length?("permissões ativas: "+p.join(", ")):"nenhuma permissão ativa");
+      addLog("avise o Muse no chat: “liguei”");
+    }else{
+      addLog("app desligado · acesso encerrado",true);
+    }
+  });
+  var switches=app.querySelectorAll(".switch");
+  for(var i=0;i<switches.length;i++){
+    switches[i].addEventListener("click",function(){
+      var cur=this.getAttribute("aria-checked")==="true";
+      this.setAttribute("aria-checked",cur?"false":"true");
+      addLog("permissão “"+this.getAttribute("data-perm")+"” "+(cur?"desligada":"ligada"));
+    });
+  }
+
+  /* ---- subscriber check (demonstrative) ---- */
+  var loginForm=$("loginForm"),loginEmail=$("loginEmail"),loginErr=$("loginErr"),loginResult=$("loginResult");
+  function showGranted(email,demo){
+    loginResult.className="result granted show";
+    loginResult.innerHTML=
+      "<h3>Assinatura ativa ✓</h3>"+
+      "<p>O e-mail <b>"+esc(email)+"</b> está cadastrado e com o pagamento em dia. Download liberado:</p>"+
+      "<button class=\"btn btn-download\" type=\"button\" disabled>Baixar Muse para Desktop (.deb)"+(demo?" — demonstrativo":"")+"</button>"+
+      "<p class=\"hint\">"+(demo
+        ?"Na versão conectada, este botão entrega o pacote muse-desktop_1.0.0_all.deb de verdade."
+        :"")+"</p>";
+    loginResult.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  function showDenied(email){
+    loginResult.className="result denied show";
+    loginResult.innerHTML=
+      "<h3>Login negado</h3>"+
+      "<p>Não encontramos uma assinatura ativa para <b>"+esc(email)+"</b>. Para usar a ferramenta, assine com este e-mail pelo Mercado Pago — leva um minuto. (Simulação: a verificação real entra com a API conectada.)</p>"+
+      "<a class=\"btn btn-primary\" href=\"https://mpago.la/2mH55Rz\" target=\"_blank\" rel=\"noopener noreferrer\">Assinar por R$ 19,90/mês no Mercado Pago</a>";
+    loginResult.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  loginForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    var email=loginEmail.value.trim();
+    if(!validEmail(email)){loginErr.classList.add("show");loginEmail.focus();return;}
+    loginErr.classList.remove("show");
+    loginResult.className="result demo show";
+    loginResult.innerHTML=
+      "<h3>Verificação demonstrativa</h3>"+
+      "<p>Com a API do Mercado Pago conectada, este botão confere na hora se <b>"+esc(email)+"</b> está cadastrado e pago: estando, libera o download; não estando, nega o login e convida a assinar.</p>"+
+      "<p style=\"margin-top:8px\">Use os botões de simulação abaixo para ver os dois resultados.</p>";
+    loginResult.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+  $("simActive").addEventListener("click",function(){
+    var email=validEmail(loginEmail.value)?loginEmail.value.trim():"assinante@exemplo.com";
+    loginEmail.value=email;loginErr.classList.remove("show");
+    showGranted(email,true);
+  });
+  $("simDenied").addEventListener("click",function(){
+    var email=validEmail(loginEmail.value)?loginEmail.value.trim():"visitante@exemplo.com";
+    loginEmail.value=email;loginErr.classList.remove("show");
+    showDenied(email);
+  });
+})();
+</script>
+</body>
+</html>
