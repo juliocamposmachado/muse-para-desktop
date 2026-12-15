@@ -2,11 +2,12 @@
 // Re-verifica a assinatura no Mercado Pago a cada download.
 // Sem assinatura ativa (ou verificação indisponível), nenhum arquivo é entregue.
 
-const { verificarAssinante, permitido, ipDaRequisicao, lerCorpoJson } = require("./_verificar");
+const { verificarAssinante, permitido, ipDaRequisicao, lerCorpoJson, aplicarCors } = require("./_verificar");
 const PACOTE = require("./_pacote");
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
+  if (aplicarCors(req, res)) return;
   if (req.method !== "POST") {
     return res.status(405).json({ erro: "metodo" });
   }

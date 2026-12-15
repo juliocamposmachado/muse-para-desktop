@@ -104,4 +104,27 @@ async function lerCorpoJson(req) {
   return JSON.parse(texto);
 }
 
-module.exports = { verificarAssinante, emailValido, permitido, ipDaRequisicao, lerCorpoJson, PLANO_ID };
+// CORS: permite a página estática (GitHub Pages) chamar esta API em outro domínio.
+// Só origens conhecidas do próprio projeto; sem credenciais/cookies envolvidos.
+const ORIGENS_PERMITIDAS = new Set([
+  "https://juliocamposmachado.github.io",
+  "https://muse-para-desktop-seven.vercel.app",
+  "https://muse-para-desktop-app.vercel.app",
+  "https://muse-para-desktop.vercel.app",
+]);
+function aplicarCors(req, res) {
+  const origem = req.headers && req.headers.origin;
+  if (origem && ORIGENS_PERMITIDAS.has(origem)) {
+    res.setHeader("Access-Control-Allow-Origin", origem);
+    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Vary", "Origin");
+  }
+  if (req.method === "OPTIONS") {
+    res.status(204).end();
+    return true;
+  }
+  return false;
+}
+
+module.exports = { verificarAssinante, emailValido, permitido, ipDaRequisicao, lerCorpoJson, aplicarCors, PLANO_ID };

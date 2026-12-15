@@ -168,6 +168,8 @@ footer a{color:#3ddba8;font-weight:600}
 <script>
 (function(){
   "use strict";
+  /* API: mesma origem no Vercel; no GitHub Pages (estático) chama o projeto do Julio no Vercel */
+  var API_BASE = location.hostname.endsWith("github.io") ? "https://muse-para-desktop-seven.vercel.app" : "";
   function $(id){return document.getElementById(id);}
   function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v||"").trim());}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -213,7 +215,7 @@ footer a{color:#3ddba8;font-weight:600}
   }
   function baixar(arquivo,nomeArquivo,botao){
     botao.disabled=true;
-    fetch("/api/download",{method:"POST",headers:{"Content-Type":"application/json"},
+    fetch(API_BASE+"/api/download",{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({email:emailVerificado,arquivo:arquivo})})
     .then(function(r){if(!r.ok)throw new Error("negado");return r.blob();})
     .then(function(blob){
@@ -239,7 +241,7 @@ footer a{color:#3ddba8;font-weight:600}
     if(!validEmail(email)){emailErr.hidden=false;emailInput.focus();return;}
     emailErr.hidden=true;
     btn.disabled=true;btn.textContent="Verificando…";
-    fetch("/api/verificar-assinante",{method:"POST",headers:{"Content-Type":"application/json"},
+    fetch(API_BASE+"/api/verificar-assinante",{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({email:email})})
     .then(function(r){return r.json().then(function(d){return{status:r.status,dados:d};});})
     .then(function(res){

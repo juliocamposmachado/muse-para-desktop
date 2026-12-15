@@ -345,7 +345,7 @@ footer strong{color:var(--hero-ink)}
     <article class="step">
       <span class="n">PASSO 2</span>
       <h3>Instale o app</h3>
-      <p>Assine, baixe o pacote <code>muse-desktop_1.0.0_all.deb</code> e instale com dois cliques no Zorin/Ubuntu. As dependências entram sozinhas.</p>
+      <p>Assine, baixe o pacote <code>muse-desktop_1.1.3_all.deb</code> e instale com dois cliques no Zorin/Ubuntu. As dependências entram sozinhas.</p>
     </article>
     <article class="step">
       <span class="n">PASSO 3</span>
@@ -486,6 +486,8 @@ footer strong{color:var(--hero-ink)}
 <script>
 (function(){
   "use strict";
+  /* API: mesma origem no Vercel; no GitHub Pages (estático) chama o projeto do Julio no Vercel */
+  var API_BASE = location.hostname.endsWith("github.io") ? "https://muse-para-desktop-seven.vercel.app" : "";
   function $(id){return document.getElementById(id);}
   function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v||"").trim());}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -537,7 +539,7 @@ footer strong{color:var(--hero-ink)}
   var emailVerificado="";
   function baixar(arquivo,nomeArquivo,btn){
     btn.disabled=true;
-    fetch("/api/download",{method:"POST",headers:{"Content-Type":"application/json"},
+    fetch(API_BASE+"/api/download",{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({email:emailVerificado,arquivo:arquivo})})
     .then(function(r){
       if(!r.ok)throw new Error("download-negado");
@@ -561,9 +563,9 @@ footer strong{color:var(--hero-ink)}
     loginResult.innerHTML=
       "<h3>Assinatura ativa ✓</h3>"+
       "<p>O e-mail <b>"+esc(email)+"</b> está cadastrado e com o pagamento em dia. Download liberado:</p>"+
-      "<button class=\"btn btn-download\" type=\"button\" data-arquivo=\"deb\" data-nome=\"muse-desktop_1.0.0_all.deb\">Baixar Muse para Desktop (.deb)</button>"+
+      "<button class=\"btn btn-download\" type=\"button\" data-arquivo=\"deb\" data-nome=\"muse-desktop_1.1.3_all.deb\">Baixar Muse para Desktop (.deb)</button>"+
       "<button class=\"btn btn-download\" type=\"button\" data-arquivo=\"manual\" data-nome=\"LEIA-ME-INSTALACAO.md\" style=\"margin-top:12px\">Baixar o manual de instalação</button>"+
-      "<button class=\"btn btn-download\" type=\"button\" data-arquivo=\"fonte\" data-nome=\"muse-desktop-fonte-1.0.0.zip\" style=\"margin-top:12px\">Baixar o código-fonte (.zip)</button>"+
+      "<button class=\"btn btn-download\" type=\"button\" data-arquivo=\"fonte\" data-nome=\"muse-desktop-fonte-1.1.3.zip\" style=\"margin-top:12px\">Baixar o código-fonte (.zip)</button>"+
       "<p class=\"hint\">Instale o .deb com dois cliques no Zorin/Ubuntu e siga o manual. Guarde este e-mail: é ele que libera as atualizações.</p>";
     var botoes=loginResult.querySelectorAll("[data-arquivo]");
     for(var i=0;i<botoes.length;i++){
@@ -599,7 +601,7 @@ footer strong{color:var(--hero-ink)}
     loginErr.classList.remove("show");
     loginBtn.disabled=true;
     loginBtn.textContent="Verificando no Mercado Pago…";
-    fetch("/api/verificar-assinante",{method:"POST",headers:{"Content-Type":"application/json"},
+    fetch(API_BASE+"/api/verificar-assinante",{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({email:email})})
     .then(function(r){return r.json().then(function(d){return {status:r.status,dados:d};});})
     .then(function(res){

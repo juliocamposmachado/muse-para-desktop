@@ -5,10 +5,11 @@
 //  429 { erro: "limite" }       muitas tentativas
 //  503 { erro: "config"|"api"|"timeout" }  verificação indisponível (nunca libera)
 
-const { verificarAssinante, permitido, ipDaRequisicao, lerCorpoJson } = require("./_verificar");
+const { verificarAssinante, permitido, ipDaRequisicao, lerCorpoJson, aplicarCors } = require("./_verificar");
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
+  if (aplicarCors(req, res)) return;
   if (req.method !== "POST") {
     return res.status(405).json({ erro: "metodo" });
   }
